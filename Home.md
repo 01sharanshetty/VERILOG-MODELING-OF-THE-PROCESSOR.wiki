@@ -35,9 +35,13 @@ We choose a flipflop with output 1 (TAKEN_BRANCH).
 
 
 
+CODE: 
 
+Type: First 6 bits will be a opcode in instruction encoding, depending on that we will be decoding the opcodes into various types like Register to Register ALU (RR_ALU), Register to Memory ALU (RM_ALU), LOAD, STORE, BRANCH or HALT.
 
+(put code)
 
+ 
 
 
 
