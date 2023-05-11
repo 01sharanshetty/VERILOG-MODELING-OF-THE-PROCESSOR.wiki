@@ -35,13 +35,60 @@ We choose a flipflop with output 1 (TAKEN_BRANCH).
 
 
 
-CODE: 
+CODE: Explaination
 
 Type: First 6 bits will be a opcode in instruction encoding, depending on that we will be decoding the opcodes into various types like Register to Register ALU (RR_ALU), Register to Memory ALU (RM_ALU), LOAD, STORE, BRANCH or HALT.
 
 (put code)
 
  
+
+BEQ: Branch Equal to ZERO, If input A==0, then cond will be set to 1.
+
+* We will be loading the memory location of address of branch which is already calculated and  stored in ALUout into IR.
+
+* Set the TAKEN_BRANCH flipflop to 1.
+
+* Next PC (NPC) and PC is incremented.
+* Else, fetch the next instruction from PC, increment NPC and PC by 1.
+
+Instruction DECODE PART:
+ (put image of opcode,rs,..)
+*If HALTED is 0, we check whether rs is zero or not. Zero means we are checking R0 and we directly assign A as 0.
+*Otherwise we assign that register value to A.
+* Similarly for B, we check whether rt is zero or not and do the same as we did for A.
+* We forward NPC, IR and do sign extension and store it in Immediate (Imm).
+
+* Next again check the OPCODE, depending on the opcode set the the type.
+
+EX STAGE:
+
+* This stage is triggered by clock 1.
+* Check for HALTED flag for 0, Begin by forwarding type and IR.
+* Reset TAKEN_BRANCH back to 0
+* Carry out operations based on the type like R_R, R_M, load etc.
+ (SLT: 1 if a<b otherwise 0)(for invalid opcode, xxxxx)
+
+MEM stage:
+
+* For HALTED=0, forward type and IR.
+* If RR_ALU or RM_ALU, forward ALUout.
+* If load, store memory location of AlUout in LMD.
+* Else if Store and TAKEN_BRANCH is 0, store whatever there in B to Memory location of ALUout.
+
+WB Stage:
+
+* If TAKEN_BRANCH=1, disable the write 
+* Else, if RR_ALU, store ALUout in destination register rs.
+* RR_ALU store ALUout in rt
+* LOAD LMD in rt.
+* HALT, set HALTED to 1. All further instructions will not be executed the machine will stop.
+
+
+
+
+
+
 
 
 
