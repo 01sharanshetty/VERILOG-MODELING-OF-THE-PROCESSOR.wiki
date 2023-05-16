@@ -22,7 +22,8 @@ Each stage in the pipeline operates independently, and multiple instructions can
 ### Halted and Taken_Branch are the 2 special 1-bit variables used
  
 1. HALTED: 
-![Untitled design (1)]<img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/5c4cbd52-0021-4e18-a740-6253a22973e7" height="360" width="620">
+
+<img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/5c4cbd52-0021-4e18-a740-6253a22973e7" height="360" width="620">
 
 
 
