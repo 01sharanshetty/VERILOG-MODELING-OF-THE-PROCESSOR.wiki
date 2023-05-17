@@ -42,7 +42,7 @@ We choose a flipflop with output 1 (TAKEN_BRANCH).
 
 
 
-CODE: Explaination
+CODE:
 
 
     module pipe_MIPS32 (clk1, clk2);
@@ -187,6 +187,8 @@ CODE: Explaination
      
      endmodule
 
+
+Only clock1 and clock2 are the inputs to the code. The instructions are stored inside the memory.
 
 Type: First 6 bits will be a opcode in instruction encoding, depending on that we will be decoding the opcodes into various types like Register to Register ALU (RR_ALU), Register to Memory ALU (RM_ALU), LOAD, STORE, BRANCH or HALT.
 
