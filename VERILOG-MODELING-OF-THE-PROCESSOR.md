@@ -20,7 +20,7 @@ Each stage in the pipeline operates independently, and multiple instructions can
 ## Verilog Implementation of MIPS32 Pipeline
 ### Halted and Taken_Branch are the 2 special 1-bit variables used
  
-**1. HALTED: **
+## 1. HALTED: 
 
 <img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/5c4cbd52-0021-4e18-a740-6253a22973e7" height="360" width="620">
 
@@ -31,7 +31,12 @@ Suppose At the (i+1)th stage we have a HALT instructions, at the decoding stage 
 We cannot stop the processor as soon as HALT instruction is detected. We need to wait till Write Back(WB) stage is reached and only then we can HALT the processor. It will be identified as a  flipflop set to 1(HALTED). The next succeeding stages will be stopped.
 
 
-**2. TAKEN_Branch:** If there is a branch instruction in (i+1)th instruction, at Decode stage it detects that there is a branch instruction and only at end of EX stage it chooses whether the branch is actually taken or not.
+## 2. TAKEN_Branch: 
+
+<img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/7ecb46c2-ce59-4992-b07b-851cc600f38f" height="400" width="650">
+
+
+If there is a branch instruction in (i+1)th instruction, at Decode stage it detects that there is a branch instruction and only at end of EX stage it chooses whether the branch is actually taken or not.
 We choose a flipflop with output 1 (TAKEN_BRANCH).
 
 
