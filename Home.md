@@ -1,4 +1,3 @@
-Welcome to the VERILOG-MODELING-OF-THE-PROCESSOR wiki!
 
 
 # How instructions are executed in a pipeline?
@@ -27,9 +26,9 @@ Each stage in the pipeline operates independently, and multiple instructions can
 
 
 
-Suppose At the (i+2)th stage we have a HALT instructions, at the decoding stage the processor comes to know that there is halt instruction, but then the previous (i+1)th stage will be at Ex, (i)th stage will be at MEM stage so on..
+Suppose At the (i+1)th stage we have a HALT instructions, at the decoding stage the processor comes to know that there is halt instruction, but then the previous (i)th stage will be at Ex, (i-1)th stage will be at MEM stage so on..
 
-We cannot stop the processor as soon as HALT instruction is detected. We need to wait till Write Back(WB) is reached and only then we can HALT the processor. It will be identified as a  flipflop set to 1(HALTED). The next succeeding stages will be stopped.
+We cannot stop the processor as soon as HALT instruction is detected. We need to wait till Write Back(WB) stage is reached and only then we can HALT the processor. It will be identified as a  flipflop set to 1(HALTED). The next succeeding stages will be stopped.
 
 
 2. TAKEN_Branch: If there is a branch instruction in (i+1)th instruction, at Decode stage it detects that there is a branch instruction and only at end of EX stage it chooses whether the branch is actually taken or not.
