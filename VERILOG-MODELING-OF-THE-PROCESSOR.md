@@ -73,7 +73,7 @@ CODE:
     parameter RR_ALU=3'b000, RM_ALU=3'b001, LOAD=3'b010, STORE=3'b011,
     BRANCH=3'b100, HALT=3'b101;
     reg HALTED; // Set after HLT instruction is completed (in WB stage)
-    reg TAKEN_BRANCH; // Required to disable instructions after branch
+    reg TAKEN_BRANCH; // Required to disable instructions after branch (in EX stage)
 
     always @(posedge clk1) // IF Stage
     if (HALTED == 0)
