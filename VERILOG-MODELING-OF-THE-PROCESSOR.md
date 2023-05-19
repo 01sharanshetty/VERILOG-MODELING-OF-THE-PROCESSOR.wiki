@@ -203,6 +203,7 @@ Type: First 6 bits will be a opcode in instruction encoding, depending on that w
 
 **IF Stage**
 
+* IF stage is triggered by clock 1.
 
 Note: BEQZ A, loop ---> If A=0 then cond=1 else if A=1, cond=0.
 
@@ -220,6 +221,8 @@ Note: BEQZ A, loop ---> If A=0 then cond=1 else if A=1, cond=0.
 
 
 **ID Stage**
+
+* ID stage is triggered by clock 2.
 
 Note: In instruction Decode Stage, we basically do three things:
 
@@ -245,7 +248,8 @@ Note: In instruction Decode Stage, we basically do three things:
 
 * Next using case statements depending on the OPCODES, set the type whether it is Register to Register ALU (RR_ALU), Register to Memory ALU (RM_ALU), LOAD, STORE, BRANCH or HALT.
 
-EX STAGE:
+
+**EX Stage**
 
 * This stage is triggered by clock 1.
 * Check for HALTED flag for 0, Begin by forwarding type and IR.
