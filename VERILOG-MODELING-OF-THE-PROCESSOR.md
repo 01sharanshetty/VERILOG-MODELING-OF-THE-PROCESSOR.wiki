@@ -201,16 +201,21 @@ Only clock1 and clock2 are the inputs to the code. The instructions are stored i
 Type: First 6 bits will be a opcode in instruction encoding, depending on that we will be decoding the opcodes into various types like Register to Register ALU (RR_ALU), Register to Memory ALU (RM_ALU), LOAD, STORE, BRANCH or HALT.
 
 
+**IF Stage**
 
- 
 
-BEQ: Branch Equal to ZERO, If input A==0, then cond will be set to 1.
+Note: BEQZ A, loop ---> If A=0 then cond=1 else if A=1, cond=0.
 
-* We will be loading the memory location of address of branch which is already calculated and  stored in ALUout into IR.
+* If there is no HALT instruction, 
+
+* If Branch is equal to zero and cond is equal to 1 (means it is actually zero) or If branch is not equal to zero and cond is equal to 0 (means it is actually not zero), we need to jump.
+
+* At the end of the EX stage, the address of the branch is already calculated and stored in EX_MEM_ALUOut. That memory location we are loading into IR. 
 
 * Set the TAKEN_BRANCH flipflop to 1.
 
-* Next PC (NPC) and PC is incremented.
+* PC and NPC pointing to the next instruction are incremented to branch address + 1.
+
 * Else, fetch the next instruction from PC, increment NPC and PC by 1.
 
 Instruction DECODE PART:
