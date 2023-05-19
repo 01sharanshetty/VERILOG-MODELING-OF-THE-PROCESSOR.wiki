@@ -222,11 +222,16 @@ Note: BEQZ A, loop ---> If A=0 then cond=1 else if A=1, cond=0.
 **ID Stage**
 
 Note: In instruction Decode Stage, we basically do three things:
-(a) Decode the instruction (using case statements in code).
-(b) Pre-fetching two source registers.
-(c) Sign extending the 16-bit offset.
+
+* Pre-fetching two source registers.
+
+* Sign extending the 16-bit offset.
+
+* Decode the instruction (using case statements in code).
+
 
  (put image of opcode,rs,..)
+
 
 * If HALTED is 0, we check whether rs is zero or not. Zero means we are checking R0 and we directly assign A as 0.
 
@@ -238,7 +243,7 @@ Note: In instruction Decode Stage, we basically do three things:
 
 * Then for immediate we do the sign extension of 16-bit offset, make it 32-bit and store it in register Imm.
 
-* Next again check the OPCODE, depending on the opcode set the the type.
+* Next using case statements depending on the OPCODES, set the type whether it is Register to Register ALU (RR_ALU), Register to Memory ALU (RM_ALU), LOAD, STORE, BRANCH or HALT.
 
 EX STAGE:
 
