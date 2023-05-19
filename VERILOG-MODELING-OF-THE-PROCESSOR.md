@@ -25,27 +25,20 @@ Each stage in the pipeline operates independently, and multiple instructions can
 <img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/5c4cbd52-0021-4e18-a740-6253a22973e7" height="360" width="620">
 
 
-
-   <img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/4dbec42e-ce25-4c20-8d5a-4370ee61f153" height="300" width="300" >
-
-
-
 Suppose At the (i+1)th stage we have a HALT instructions, at the decoding stage the processor comes to know that there is halt instruction, but then the previous (i)th stage will be at Ex, (i-1)th stage will be at MEM stage so on..
 
 We cannot stop the processor as soon as HALT instruction is detected. We need to wait till Write Back(WB) stage is reached and only then we can HALT the processor. It will be identified as a  flipflop set to 1(HALTED). The next succeeding stages will be stopped.
+    <img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/4dbec42e-ce25-4c20-8d5a-4370ee61f153" height="300" width="300" >
 
 
 ## 2. TAKEN_Branch: 
 
 <img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/7ecb46c2-ce59-4992-b07b-851cc600f38f" height="400" width="650">
 
-<img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/b2761fe5-4cc5-4d4c-9d0f-cec8b572e25e" height="300" width="300">
-
-
-
 If there is a branch instruction in (i+1)th instruction, at Decode stage it detects that there is a branch instruction and only at end of EX stage it chooses whether the branch is actually taken or not.
 We choose a flipflop with output 1 (TAKEN_BRANCH).
 
+<img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/b2761fe5-4cc5-4d4c-9d0f-cec8b572e25e" height="300" width="300">
 
 
 
