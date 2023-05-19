@@ -232,8 +232,7 @@ Note: In instruction Decode Stage, we basically do three things:
 
 * Decode the instruction (using case statements in code).
 
-
- ![image](https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/ef2b49f4-8e0a-4586-8349-2b3a586901f7)
+![image](https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/98445a76-8291-4ca8-a275-5c1ec4921628)
 
 
 * If HALTED is 0, we check whether rs is zero or not. Zero means we are checking R0 and we directly assign A as 0.
@@ -284,6 +283,9 @@ Note: * SLT = 1 if a<b otherwise 0.
 * This stage is triggered by clock 1.
 
 * If TAKEN_BRANCH is 1, do not write back into the register.
+
+![image](https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/fbdbf333-e7fe-496a-90f5-013457ef7301)
+
 
 * Else if TAKEN_BRANCH is 0 and if type is RR_ALU, store the ALUOut in destination register rd.
 
