@@ -227,10 +227,16 @@ Note: In instruction Decode Stage, we basically do three things:
 (c) Sign extending the 16-bit offset.
 
  (put image of opcode,rs,..)
-*If HALTED is 0, we check whether rs is zero or not. Zero means we are checking R0 and we directly assign A as 0.
-*Otherwise we assign that register value to A.
-* Similarly for B, we check whether rt is zero or not and do the same as we did for A.
-* We forward NPC, IR and do sign extension and store it in Immediate (Imm).
+
+* If HALTED is 0, we check whether rs is zero or not. Zero means we are checking R0 and we directly assign A as 0.
+
+* Otherwise we load whatever there is in register rs into A.
+
+* Similarly for the second operand B, we check whether rt is zero or not(R0), If zero assign B as 0 else load resister rt to B.
+
+* Then forward NPC, IR into next stage. 
+
+* Then for immediate we do the sign extension of 16-bit offset, make it 32-bit and store it in register Imm.
 
 * Next again check the OPCODE, depending on the opcode set the the type.
 
