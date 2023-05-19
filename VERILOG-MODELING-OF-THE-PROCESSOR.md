@@ -230,7 +230,7 @@ Note: In instruction Decode Stage, we basically do three things:
 * Decode the instruction (using case statements in code).
 
 
- (put image of opcode,rs,..)
+ ![image](https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/ef2b49f4-8e0a-4586-8349-2b3a586901f7)
 
 
 * If HALTED is 0, we check whether rs is zero or not. Zero means we are checking R0 and we directly assign A as 0.
