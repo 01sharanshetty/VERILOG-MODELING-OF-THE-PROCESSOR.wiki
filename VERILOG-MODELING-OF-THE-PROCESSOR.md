@@ -167,7 +167,7 @@ CODE:
      always @(posedge clk2) // MEM Stage
      if (HALTED == 0)
             begin
-                 MEM_WB_type <= EX_MEM_type;
+                 MEM_WB_type <= #2 EX_MEM_type;
                  MEM_WB_IR <= #2 EX_MEM_IR;
                  case (EX_MEM_type)
                           RR_ALU, RM_ALU:
@@ -252,25 +252,46 @@ Note: In instruction Decode Stage, we basically do three things:
 **EX Stage**
 
 * This stage is triggered by clock 1.
-* Check for HALTED flag for 0, Begin by forwarding type and IR.
-* Reset TAKEN_BRANCH back to 0
-* Carry out operations based on the type like R_R, R_M, load etc.
- (SLT: 1 if a<b otherwise 0)(for invalid opcode, xxxxx)
 
-MEM stage:
+* Check if HALTED flag is 0, If it is yes then begin by forwarding the register type and IR into the next stage.
 
-* For HALTED=0, forward type and IR.
-* If RR_ALU or RM_ALU, forward ALUout.
-* If load, store memory location of AlUout in LMD.
-* Else if Store and TAKEN_BRANCH is 0, store whatever there in B to Memory location of ALUout.
+* Reset TAKEN_BRANCH back to zero to continue the fetching from the next correct address because already the program counter PC has been updated.
 
-WB Stage:
+* Then using case statements, carry out different operations based on the type like RR_ALU, RM_ALU, load etc and store the result in register ALUOut.
 
-* If TAKEN_BRANCH=1, disable the write 
-* Else, if RR_ALU, store ALUout in destination register rs.
-* RR_ALU store ALUout in rt
-* LOAD LMD in rt.
-* HALT, set HALTED to 1. All further instructions will not be executed the machine will stop.
+Note: * SLT = 1 if a<b otherwise 0.
+      * for invalid opcode, xxxxx.
+      * For load and store we are calculating the address of the memory and storing it in ALUOut. 
+      * For branch we calculate the target address of the branch by adding NPC to offset and calculate cond. This ALUout and cond is given 
+        into IF stage.
+
+
+**MEM Stage**
+
+* This stage is triggered by clock 2.
+
+* If HALTED is 0, forward type and IR into next stage.
+
+* If the type is RR_ALU or RM_ALU, forward the ALUOut into next stage.
+
+* If the type is load, store the memory location of AlUOut which is calculated in previous EX stage into register LMD.
+
+* Else if the type is store, check whether TAKEN_BRANCH is 0 or 1. If it is 1 disable the write. Else if it is zero, store whatever there in B to Memory location of ALUout.
+
+
+**WB Stage**
+
+* This stage is triggered by clock 1.
+
+* If TAKEN_BRANCH is 1, do not write back into the register.
+
+* Else if TAKEN_BRANCH is 0 and if type is RR_ALU, store the ALUOut in destination register rd.
+
+* if type is RR_ALU, store the ALUOut in destination register rt.
+
+* if the type is LOAD, store LMD in destination register rt.
+
+* And if it is a HALT instruction, set HALTED flag to 1. All further instructions will not be executed and the machine will stop.
 
 
 
