@@ -208,7 +208,7 @@ Note: BEQZ A, loop ---> If A=0 then cond=1 else if A=1, cond=0.
 
 * If there is no HALT instruction, 
 
-* If Branch is equal to zero and cond is equal to 1 (means it is actually zero) or If branch is not equal to zero and cond is equal to 0 (means it is actually not zero), we need to jump.
+* If branch is taken i.e; if branch is equal to zero and cond is equal to 1 (means it is actually zero) or If branch is not equal to zero and cond is equal to 0 (means it is actually not zero), we need to jump.
 
 * At the end of the EX stage, the address of the branch is already calculated and stored in EX_MEM_ALUOut. That memory location we are loading into IR. 
 
@@ -216,9 +216,16 @@ Note: BEQZ A, loop ---> If A=0 then cond=1 else if A=1, cond=0.
 
 * PC and NPC pointing to the next instruction are incremented to branch address + 1.
 
-* Else, fetch the next instruction from PC, increment NPC and PC by 1.
+* Else if branch is not taken, fetch the instruction from PC, increment PC and NPC by 1 (Normal sequence of execution).
 
-Instruction DECODE PART:
+
+**ID Stage**
+
+Note: In instruction Decode Stage, we basically do three things:
+(a) Decode the instruction (using case statements in code).
+(b) Pre-fetching two source registers.
+(c) Sign extending the 16-bit offset.
+
  (put image of opcode,rs,..)
 *If HALTED is 0, we check whether rs is zero or not. Zero means we are checking R0 and we directly assign A as 0.
 *Otherwise we assign that register value to A.
