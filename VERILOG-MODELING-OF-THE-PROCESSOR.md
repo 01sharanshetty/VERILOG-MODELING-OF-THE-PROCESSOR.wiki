@@ -28,7 +28,9 @@ Each stage in the pipeline operates independently, and multiple instructions can
 Suppose At the (i+1)th stage we have a HALT instructions, at the decoding stage the processor comes to know that there is halt instruction, but then the previous (i)th stage will be at Ex, (i-1)th stage will be at MEM stage so on..
 
 We cannot stop the processor as soon as HALT instruction is detected. We need to wait till Write Back(WB) stage is reached and only then we can HALT the processor. It will be identified as a  flipflop set to 1(HALTED). The next succeeding stages will be stopped.
-    <img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/4dbec42e-ce25-4c20-8d5a-4370ee61f153" height="300" width="300" >
+
+
+<img src="https://github.com/01sharanshetty/VERILOG-MODELING-OF-THE-PROCESSOR/assets/126483491/4dbec42e-ce25-4c20-8d5a-4370ee61f153" height="300" width="300" >
 
 
 ## 2. TAKEN_Branch: 
